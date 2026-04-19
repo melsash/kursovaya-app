@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="KursovayaApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+
+        <Label Text="Система учета рабочего времени"
+               FontSize="24"
+               HorizontalOptions="Center"/>
+
+        <Entry x:Name="nameEntry"
+               Placeholder="Имя сотрудника" />
+
+
+         <Entry x:Name="rateEntry"
+                Placeholder="Почасовая ставка"
+                Keyboard="Numeric"/>
+
+        <DatePicker x:Name="checkInPicker"/>
+        <TimePicker x:Name="checkInTime"/>
+
+        <DatePicker x:Name="checkOutPicker"/>
+        <TimePicker x:Name="checkOutTime"/>
+
+        <Button Text="Добавить"
+                Clicked="OnAddEmployeeClicked"/>
+
+        <CollectionView x:Name="employeeList">
+    <CollectionView.ItemTemplate>
+        <DataTemplate>
+            <Frame BorderColor="Gray" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                    <Label Text="{Binding CheckIn, StringFormat='Приход: {0:dd.MM.yyyy HH:mm}'}"/>
+                    <Label Text="{Binding CheckOut, StringFormat='Уход: {0:dd.MM.yyyy HH:mm}'}"/>
+                    <Label Text="{Binding WorkedHours, StringFormat='Отработано часов: {0:F2}'}"
+                           TextColor="LightGreen"/>
+                    <Label Text="{Binding Salary, StringFormat='Зарплата: {0:F2} ₸'}"
+                           TextColor="Gold"
+                           FontAttributes="Bold"/>
+
+                           <Button Text="Удалить"
+                                   BackgroundColor="#5a1f1f"
+                                   TextColor="White"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnDeleteEmployeeClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+        </DataTemplate>
+    </CollectionView.ItemTemplate>
+</CollectionView>
+
+<!-- Итоги -->
+<Label x:Name="totalHoursLabel"
+       Text="Общее количество часов: 0"
+       FontAttributes="Bold"
+       Margin="0,20,0,0"/>
+
+<Label x:Name="totalSalaryLabel"
+       Text="Общая сумма выплат: 0 ₸"
+       FontAttributes="Bold"
+       TextColor="Gold"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
